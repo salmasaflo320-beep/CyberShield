@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}السجل{% endblock %}
+{% block body %}
+<div class="card"><h2>سجل الملفات المفحوصة</h2>
+<form class="row">
+  <input name="q" value="{{ q }}" placeholder="ابحث باسم الملف أو البصمة">
+  <select name="level"><option value="">كل المستويات</option>{% for l in lc %}<option {{ 'selected' if l==level }}>{{ l }}</option>{% endfor %}</select>
+  <button class="btn">بحث</button>
+</form>
+{% include "table.html" %}
+</div>
+{% endblock %}

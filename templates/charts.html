@@ -1,0 +1,15 @@
+<section class="grid two">
+  <div class="card"><h2>الفحوصات خلال 7 أيام</h2>
+    <div class="bars">{% for d in s.days %}
+      <div><div class="col" title="{{ d.count }} فحص / {{ d.threats }} تهديد">
+        <i style="height:{{ d.count*100/s.peak }}%"></i><i class="t" style="height:{{ d.threats*100/s.peak }}%"></i></div>
+        <b>{{ d.count }}</b><small dir="ltr">{{ d.day }}</small></div>{% endfor %}
+    </div><p class="muted">الأزرق: كل الفحوصات • الأحمر: التهديدات</p>
+  </div>
+  <div class="card"><h2>توزيع مستويات الخطورة</h2>
+    {% for name, n in s.levels.items() %}
+    <div class="meter"><span>{{ name }}</span><div><i class="{{ lc[name] }}" style="width:{{ (n*100/s.total) if s.total else 0 }}%"></i></div><b>{{ n }}</b></div>
+    {% endfor %}
+    <p class="muted">إجمالي الملفات المفحوصة: {{ s.total }}</p>
+  </div>
+</section>

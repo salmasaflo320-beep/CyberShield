@@ -1,0 +1,37 @@
+{% from "icons.html" import icon %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberShield - {% block title %}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><span class="logo">{{ icon('shield') }}</span><div dir="ltr"><b>CyberShield</b><small>Protect • Detect • Secure</small></div></div>
+    <nav>
+    {% for ep, label, ic, admin in [('dashboard','الرئيسية','home',0),('scan','فحص الملفات والنظام','search',0),('monitor','مراقبة التهديدات','eye',0),('history','سجل الفحوصات','list',0),('firewall','الجدار الناري','wall',1),('settings','إعدادات الأمان','gear',0),('reports','التقارير','chart',0),('about','حول البرنامج','info',0)] %}
+      {% if not admin or user.role=='admin' %}
+      <a href="{{ url_for(ep) }}" class="{{ 'on' if request.endpoint==ep }}">{{ icon(ic) }}<span>{{ label }}</span>
+      {% if ep=='monitor' and unseen %}<em>{{ unseen }}</em>{% endif %}</a>
+      {% endif %}
+    {% endfor %}
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="btn ghost wide">{{ icon('out') }} تسجيل الخروج</button></form>
+  </aside>
+  <main>
+    <header>
+      <div class="who"><span class="avatar">{{ user.username[0]|upper }}</span>
+        <div><b>مرحباً، <bdi>{{ user.username }}</bdi></b><small>{{ 'مدير النظام' if user.role=='admin' else 'مستخدم' }} • لنحافظ على أمان دائماً</small></div></div>
+      <div class="who"><span id="clock" dir="ltr"></span>
+        <a class="pill" href="{{ url_for('monitor') }}">التنبيهات: {{ unseen }}</a></div>
+    </header>
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="toast {{ cat }}">{{ msg }}</div>{% endfor %}
+    {% block body %}{% endblock %}
+    <footer>محمي بأحدث تقنيات الأمن السيبراني • CyberShield</footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

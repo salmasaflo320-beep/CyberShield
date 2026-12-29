@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}التقارير{% endblock %}
+{% block body %}
+<div class="card"><h2>التقارير والإحصائيات</h2><p class="muted">تاريخ التقرير: <span dir="ltr">{{ today }}</span> • مستوى الأمان: {{ s.security }}% • التهديدات المفتوحة: {{ s.threats }}</p>
+  <div class="row noprint"><a class="btn" href="{{ url_for('export_csv') }}">تصدير Excel (CSV)</a><button class="btn ghost" data-print>طباعة / حفظ PDF</button></div></div>
+{% include "charts.html" %}
+<div class="card"><h2>أخطر الملفات</h2>{% set rows = top %}{% include "table.html" %}</div>
+{% endblock %}

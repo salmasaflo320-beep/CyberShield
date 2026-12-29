@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}الجدار الناري{% endblock %}
+{% block body %}
+<div class="card"><h2>الجدار الناري للتطبيق</h2>
+  <p class="muted">هذه القواعد تحمي CyberShield نفسه وتؤثر على نتائج الفحص، ولا تغيّر جدار حماية ويندوز.</p>
+  <form method="post" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <select name="kind"><option value="ext">حظر امتداد</option><option value="ip">حظر عنوان IP</option><option value="hash">حظر بصمة SHA-256</option></select>
+    <input name="value" dir="ltr" placeholder=".exe" required><button class="btn">إضافة قاعدة</button></form>
+  <div class="scroll"><table><tr><th>النوع</th><th>القيمة</th><th>التاريخ</th><th></th></tr>
+  {% for r in rules %}<tr><td>{{ {'ext':'امتداد','ip':'عنوان IP','hash':'بصمة'}[r.kind] }}</td><td class="hash" dir="ltr">{{ r.value }}</td><td dir="ltr">{{ r.created[:16] }}</td>
+    <td><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn danger" name="delete" value="{{ r.id }}">حذف</button></form></td></tr>
+  {% else %}<tr><td colspan="4" class="muted">لا توجد قواعد</td></tr>{% endfor %}</table></div>
+</div>
+{% endblock %}

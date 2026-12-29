@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}حول البرنامج{% endblock %}
+{% block body %}
+<div class="card"><h2>CyberShield 1.0</h2><p>نظام ذكي لمراقبة وتحليل أمان الملفات، مبني بلغة بايثون (Flask + SQLite).</p>
+<p class="muted">التحليل ساكن ويعتمد على قواعد: بصمات الملفات، تطابق النوع مع الامتداد، الأنماط المشبوهة، الماكرو، محتوى PDF والأرشيف، والعشوائية. لا يغني عن مضاد فيروسات.</p>
+<dl>{% for k, v in info.items() %}<dt>{{ k }}</dt><dd><bdi>{{ v }}</bdi></dd>{% endfor %}</dl></div>
+{% endblock %}

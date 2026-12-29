@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}المراقبة{% endblock %}
+{% block body %}
+<div class="card"><h2><span class="live"></span> المراقبة المباشرة للأحداث</h2><ul class="feed" id="feed" data-live></ul></div>
+<div class="card"><h2>التنبيهات الأمنية</h2>
+  <form method="post" action="{{ url_for('read_alerts') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost">تعليم الكل كمقروء</button></form>
+  <ul class="feed">{% for a in alerts %}<li class="{{ 'threat' if not a.seen }}"><a href="{{ url_for('result', sid=a.scan_id) }}">{{ a.message }}</a>
+    <span class="tag {{ lc[a.level] }}">{{ a.level }}</span></li>{% else %}<li><span>لا توجد تنبيهات</span></li>{% endfor %}</ul>
+</div>
+<div class="card"><h2>التهديدات المكتشفة</h2>{% set rows = threats %}{% include "table.html" %}</div>
+{% endblock %}

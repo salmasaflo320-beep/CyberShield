@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% from "icons.html" import icon %}
+{% block title %}الرئيسية{% endblock %}
+{% block body %}
+<section class="hero card">
+  <div class="map" style="background-image:url('{{ url_for('static', filename='map.svg') }}')"></div>
+  <div class="heading"><h1>درع الحماية السيبرانية</h1><p>خط الدفاع الأول في العالم الرقمي</p>
+    <a class="btn" href="{{ url_for('scan') }}">{{ icon('search') }} ابدأ فحصاً جديداً</a></div>
+  <div class="radar"><i></i><span>{{ icon('shield') }}</span></div>
+</section>
+
+<section class="grid four">
+  <div class="card stat"><div class="ring" style="--p:{{ s.security }}"><b>{{ s.security }}%</b></div><span>مستوى الأمان</span></div>
+  <div class="card stat">{{ icon('bug') }}<b>{{ s.threats }}</b><span>تهديدات مكتشفة</span></div>
+  <div class="card stat">{{ icon('pc') }}<b class="{{ 'ok' if s.security>=85 else 'warn' if s.security>=55 else 'crit' }}">● {{ s.state }}</b><span>حالة النظام</span></div>
+  <div class="card stat">{{ icon('clock') }}<b class="small" data-ago="{{ s.last or '' }}">{{ s.last or 'لا يوجد' }}</b><span>آخر عملية فحص</span></div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>أدوات الفحص السريع</h2>
+    <div class="tools">
+      <a class="tool" href="{{ url_for('scan') }}">{{ icon('search') }}<span>فحص سريع</span></a>
+      {% if user.role=='admin' %}
+      <form method="post" action="{{ url_for('toggle_protection') }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="tool {{ 'active' if protected }}">{{ icon('shield') }}<span>حماية فورية: {{ 'مفعّلة' if protected else 'متوقفة' }}</span></button></form>
+      <form method="post" action="{{ url_for('clean') }}" data-confirm="تنظيف ملفات الحجر غير المستخدمة والأنشطة القديمة؟"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="tool">{{ icon('trash') }}<span>تنظيف النظام</span></button></form>
+      {% else %}
+      <a class="tool" href="{{ url_for('history') }}">{{ icon('list') }}<span>سجل الفحص</span></a>
+      <a class="tool" href="{{ url_for('reports') }}">{{ icon('chart') }}<span>التقارير</span></a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card"><h2>أحدث الأنشطة</h2>
+    <ul class="feed" id="feed">
+    {% for a in activity %}<li class="{{ a.kind }}"><span>{{ a.message }}</span><small dir="ltr">{{ a.created[5:16] }}</small></li>
+    {% else %}<li><span>لا توجد أنشطة بعد</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% include "charts.html" %}
+{% endblock %}

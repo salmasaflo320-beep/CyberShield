@@ -1,0 +1,7 @@
+<div class="scroll"><table>
+<tr><th>التاريخ</th><th>الملف</th><th>الدرجة</th><th>المستوى</th><th>الحالة</th></tr>
+{% for r in rows %}
+<tr><td dir="ltr">{{ r.created[:16] }}</td><td><a href="{{ url_for('result', sid=r.id) }}"><bdi>{{ r.filename }}</bdi></a></td>
+<td>{{ r.score }}</td><td><span class="tag {{ lc[r.level] }}">{{ r.level }}</span></td><td>{{ r.status }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">لا توجد نتائج</td></tr>{% endfor %}
+</table></div>

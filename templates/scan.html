@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "icons.html" import icon %}
+{% block title %}الفحص{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>رفع الملفات وفحصها</h2>
+  <form method="post" enctype="multipart/form-data" id="upload">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="drop" id="drop">{{ icon('shield') }}<b>اسحب الملفات إلى هنا أو اضغط للاختيار</b>
+      <span id="names" class="muted">حتى 20 ملفاً، {{ max_mb }} ميغابايت للملف</span>
+      <input type="file" name="files" multiple required></label>
+    <div class="progress" hidden><i></i></div>
+    <button class="btn wide">{{ icon('search') }} ابدأ الفحص</button>
+  </form>
+</div>
+{% if user.role=='admin' %}
+<div class="card">
+  <h2>فحص مجلد في النظام</h2>
+  <p class="muted">قراءة فقط: لا يتم تعديل أو حذف أي ملف أصلي.</p>
+  <form method="post" action="{{ url_for('scan_folder') }}" class="row">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input name="path" dir="ltr" placeholder="C:\Users\...\Downloads" required>
+    <button class="btn">فحص المجلد</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}نتيجة الفحص{% endblock %}
+{% block body %}
+<div class="card result">
+  <div class="ring big {{ lc[r.level] }}" style="--p:{{ r.score }}"><b>{{ r.score }}</b></div>
+  <div><h2><bdi>{{ r.filename }}</bdi></h2>
+    <p>مستوى الخطورة: <span class="tag {{ lc[r.level] }}">{{ r.level }}</span> • الحالة: {{ r.status }}</p>
+    {% if r.score < 20 %}<p class="muted">لم تظهر مؤشرات خطر واضحة. الفحص الساكن لا يضمن أن الملف سليم 100%.</p>{% endif %}</div>
+</div>
+<div class="card"><h2>تحليل التهديدات</h2>
+  <ul class="feed">{% for f in findings %}<li class="threat"><span>{{ f.title }}</span><small>+{{ f.points }}</small></li>
+  {% else %}<li><span>لا توجد ملاحظات</span></li>{% endfor %}</ul>
+</div>
+<div class="card"><h2>معلومات الملف</h2>
+  <dl><dt>النوع الفعلي</dt><dd>{{ r.filetype }}</dd><dt>الحجم</dt><dd dir="ltr">{{ '{:,}'.format(r.size) }} B</dd>
+  <dt>العشوائية (Entropy)</dt><dd><bdi dir="ltr">{{ r.entropy }} / 8</bdi></dd><dt>SHA-256</dt><dd class="hash" dir="ltr">{{ r.sha256 }}</dd>
+  <dt>MD5</dt><dd class="hash" dir="ltr">{{ r.md5 }}</dd><dt>تاريخ الفحص</dt><dd dir="ltr">{{ r.created }}</dd></dl>
+  {% if r.status in ['مكتشف','في الحجر'] %}
+  <div class="row">
+  {% for action, label in [('delete','حذف من الحجر'),('ignore','تجاهل (إنذار خاطئ)')] %}
+    {% if action=='ignore' or r.stored %}
+    <form method="post" action="{{ url_for('act', sid=r.id, action=action) }}" data-confirm="هل أنت متأكد؟">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn {{ 'ghost' if action=='ignore' else 'danger' }}">{{ label }}</button></form>
+    {% endif %}
+  {% endfor %}
+  </div>{% endif %}
+</div>
+{% endblock %}

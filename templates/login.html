@@ -1,0 +1,19 @@
+{% from "icons.html" import icon %}
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberShield - الدخول</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="auth">
+<div class="card authbox">
+  <div class="bigshield">{{ icon('shield') }}</div>
+  <h1>CyberShield</h1><p class="muted">خط الدفاع الأول في العالم الرقمي</p>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="toast {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% if first %}<p>أنشئ الحساب الأول، وسيكون حساب مدير النظام.</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input name="username" placeholder="اسم المستخدم" required maxlength="30" autocomplete="username">
+    <input name="password" type="password" placeholder="كلمة المرور (8 أحرف على الأقل)" required autocomplete="current-password">
+    {% if not first %}<button class="btn wide" name="mode" value="login">تسجيل الدخول</button>{% endif %}
+    <button class="btn wide {{ '' if first else 'ghost' }}" name="mode" value="register">إنشاء حساب</button>
+  </form>
+</div>
+</body></html>

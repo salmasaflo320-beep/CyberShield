@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}الإعدادات{% endblock %}
+{% block body %}
+{% if user.role=='admin' %}
+<div class="card"><h2>إعدادات النظام</h2>
+<form method="post" class="form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="what" value="system">
+  <label>الحد الأقصى لحجم الملف (MB)<input type="number" name="max_mb" min="1" max="200" value="{{ conf.max_mb }}"></label>
+  <label>درجة إطلاق التنبيه<input type="number" name="alert_score" min="1" max="100" value="{{ conf.alert_score }}"></label>
+  <label>حد العشوائية (5 - 8)<input type="number" step="0.1" name="entropy_limit" min="5" max="8" value="{{ conf.entropy_limit }}"></label>
+  <label class="check"><input type="checkbox" name="auto_quarantine" {{ 'checked' if conf.auto_quarantine=='1' }}> حجر الملفات الخطرة تلقائياً</label>
+  <label class="check"><input type="checkbox" name="allow_register" {{ 'checked' if conf.allow_register=='1' }}> السماح بإنشاء حسابات جديدة</label>
+  <button class="btn">حفظ</button>
+</form></div>
+<div class="card"><h2>إدارة المستخدمين</h2><div class="scroll"><table><tr><th>المستخدم</th><th>الدور</th><th>الحالة</th><th>إجراءات</th></tr>
+{% for u in users %}<tr><td><bdi>{{ u.username }}</bdi></td><td>{{ 'مدير' if u.role=='admin' else 'مستخدم' }}</td><td>{{ 'نشط' if u.active else 'موقوف' }}</td><td>
+  {% if u.id != user.id %}<form method="post" class="row" data-confirm="تأكيد الإجراء؟"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="what" value="user"><input type="hidden" name="uid" value="{{ u.id }}">
+  <button class="btn ghost" name="do" value="role">تغيير الدور</button><button class="btn ghost" name="do" value="toggle">{{ 'إيقاف' if u.active else 'تفعيل' }}</button><button class="btn danger" name="do" value="delete">حذف</button></form>{% else %}أنت{% endif %}
+</td></tr>{% endfor %}</table></div></div>
+{% endif %}
+<div class="card"><h2>تغيير كلمة المرور</h2>
+<form method="post" class="form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="what" value="password">
+  <label>كلمة المرور الحالية<input type="password" name="old" required></label>
+  <label>كلمة المرور الجديدة<input type="password" name="new" minlength="8" required></label>
+  <button class="btn">تغيير</button></form></div>
+{% endblock %}
